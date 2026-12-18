@@ -149,15 +149,17 @@ Source : Kaggle
 
 Overview Dashboard
 
-<img width="1136" height="660" alt="image" src="https://github.com/user-attachments/assets/cc5e5eea-c55c-449b-a2f7-7d33bebea01b" />
+<img width="1311" height="742" alt="image" src="https://github.com/user-attachments/assets/c45e1262-31fc-4c4c-8829-552bec3a2ca4" />
+
 
 Cancellation Analysis
 
-<img width="1127" height="641" alt="image" src="https://github.com/user-attachments/assets/21b52e03-cd34-4344-a79c-618e50579cee" />
+<img width="1313" height="733" alt="image" src="https://github.com/user-attachments/assets/55d4fe98-9f4d-4eaa-81a6-1d05b67cd359" />
+
 
 Revenue & Customer Insights
 
-<img width="1138" height="648" alt="image" src="https://github.com/user-attachments/assets/47cd96aa-4524-4806-b2b3-d788df6bf180" />
+<img width="1316" height="728" alt="image" src="https://github.com/user-attachments/assets/e641a110-5e08-4fec-9cf2-2c2c55afa277" />
 
 ⭐ Skills Demonstrated
 
