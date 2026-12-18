@@ -1,0 +1,82 @@
+Hotel Booking & Revenue Dashboard (Power BI)
+
+A 3-page Power BI dashboard that analyses 119K hotel bookings: booking volumes, cancellations and revenue. It shows where bookings come from, what drives cancellations, and how much estimated revenue is at risk.
+
+Page 1 - Hotel Booking & Revenue Dashboard
+
+Business questions
+How many bookings do the hotels receive, from which markets and channels?
+How high is the cancellation rate, and which bookings are most likely to cancel?
+How much estimated revenue is earned, and how much is lost to cancellations?
+Dashboard pages
+Page	What it shows
+1. Hotel Booking & Revenue Dashboard	Headline KPIs, bookings by arrival week, booking status, hotel, country, market segment and customer type
+2. Cancellation Analysis	Cancelled bookings and cancellation rate, cancellations by hotel, country, arrival week and booking changes, cancellation rate by deposit type, lead time by booking status, estimated lost revenue
+3. Revenue & Guest Insights	Estimated revenue by week and by hotel, ADR by country (markets with 100+ bookings), bookings by guest type, meal plan, distribution channel and arrival year
+
+Page 2 - Cancellation Analysis Page 3 - Revenue & Guest Insights
+
+Headline numbers
+KPI	Value
+Total bookings	119K
+Average ADR	101.83
+Cancellation rate	37.0% (44K cancelled bookings)
+Average stay	3.43 nights
+Repeat guest rate	3.2%
+Average lead time	104 days
+Estimated revenue	26.00M
+Estimated lost revenue	16.73M (about 64% of estimated revenue)
+Key findings
+City Hotel takes roughly twice the bookings of Resort Hotel and accounts for most of the cancellations.
+Online travel agents are the largest market segment, and TA/TO is the largest distribution channel.
+Lead time matters: cancelled bookings were made about 140+ days ahead on average, against about 80 days for confirmed bookings.
+Deposit type: non-refundable bookings show a 99.4% cancellation rate, against 28.4% for no deposit and 22.2% for refundable. This is unusual for real hotel data, so it likely reflects how this dataset is coded and should be treated with caution.
+Seasonality: bookings and estimated revenue rise towards the middle of the year (around weeks 30 to 35) and fall towards year end.
+ADR by country: the country view only includes markets with 100+ bookings, so a handful of bookings in small markets don't distort the average.
+Key DAX measures
+dax
+Total Bookings = COUNTROWS(hotel_bookings)
+
+Cancelled Bookings =
+CALCULATE(COUNTROWS(hotel_bookings), hotel_bookings[is_canceled] = 1)
+
+Cancellation Rate % = DIVIDE([Cancelled Bookings], [Total Bookings])
+
+Avg Stay Nights =
+DIVIDE(
+    SUMX(hotel_bookings,
+         hotel_bookings[stays_in_week_nights] + hotel_bookings[stays_in_weekend_nights]),
+    COUNTROWS(hotel_bookings))
+
+Repeat Guest Rate % =
+DIVIDE(
+    CALCULATE(COUNTROWS(hotel_bookings), hotel_bookings[is_repeated_guest] = 1),
+    [Total Bookings])
+
+Estimated Revenue =
+SUMX(
+    FILTER(hotel_bookings, hotel_bookings[is_canceled] = 0),
+    hotel_bookings[adr] *
+    (hotel_bookings[stays_in_week_nights] + hotel_bookings[stays_in_weekend_nights]))
+
+Estimated Lost Revenue =
+SUMX(
+    FILTER(hotel_bookings, hotel_bookings[is_canceled] = 1),
+    hotel_bookings[adr] *
+    (hotel_bookings[stays_in_week_nights] + hotel_bookings[stays_in_weekend_nights]))
+
+Avg ADR (Major Markets) = IF([Total Bookings] >= 100, [Avg ADR])
+Data
+A public hotel booking dataset with two hotels (City Hotel and Resort Hotel): bookings, cancellations, lead time, ADR, market segment, distribution channel, deposit type and guest details.
+Data source: add the link and credit to the original dataset here.
+Definitions and limitations
+Estimated revenue = ADR x total nights for non-cancelled bookings. Estimated lost revenue uses the same calculation for cancelled bookings. Both are estimates, not accounting revenue.
+Arrival years 2015 and 2017 appear to be partial years in this dataset, so compare them with 2016 carefully.
+Cancellation drivers shown here are associations in the data, not proven causes.
+Skills demonstrated
+
+Power BI (data modelling, DAX measures, KPI cards, filters and conditional views), data cleaning with Power Query, cancellation and revenue analysis, and presenting findings for a business audience.
+
+How to open
+Download Hotel_booking_and_revenue_dashboard.pbix.
+Open it in Power BI Desktop (free).
